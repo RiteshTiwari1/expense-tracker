@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Expense {
+  id          String   @id @default(uuid())
+  amount      Int      // Stored in paisa (₹100.50 = 10050)
+  category    String   // food, transport, utilities, entertainment, shopping, health, other
+  description String
+  date        DateTime
+  createdAt   DateTime @default(now())
+}
+
+model IdempotencyKey {
+  key       String   @id
+  response  Json
+  createdAt DateTime @default(now())
+  expiresAt DateTime // 24 hours from creation
+}
